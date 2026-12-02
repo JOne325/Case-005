@@ -135,7 +135,10 @@ function evidenceRoom() {
   const ready = count === caseFile.exhibits.length;
   return `${heading('02 / Case archive', 'The evidence room', 'Open the four exhibits. Each has a finding and a clue.', `<div class="scene-counter"><span>Evidence collected: ${count}/4</span><progress value="${count}" max="4" aria-label="Evidence collected"></progress></div>`)}
     <div class="evidence-board">
-      <svg class="board-thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M7 25 31 71 56 23 94 67 M15 76 37 27 73 69 91 24" fill="none" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.5"/></svg>
+      <svg class="board-thread board-thread-wide" viewBox="0 0 300 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q50 -6 100 28 Q150 2 200 23 Q250 -3 300 30"/></svg>
+      <svg class="board-thread board-thread-top" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q50 -4 100 19"/></svg>
+      <svg class="board-thread board-thread-bottom" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q50 -4 100 19"/></svg>
+      <svg class="board-thread board-thread-side" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C40 0 100 7 100 24 L100 75 C100 90 45 103 0 100"/></svg>
       ${caseFile.exhibits.map((exhibit, index) => {
         const examined = state.evidence.has(index);
         return `<button class="evidence-card" type="button" data-action="exhibit" data-value="${index}" aria-haspopup="dialog">
